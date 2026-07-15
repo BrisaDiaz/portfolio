@@ -1,0 +1,42 @@
+.header {
+  z-index: 999;
+  position: fixed;
+  width: 100%;
+  padding: 0.5em 1em;
+  top: 0;
+  left: 0;
+  background: var(--foreground);
+  background-image: var(--bg-gradient);
+  border-bottom: 1px solid var(--border-color);
+  transition: all linear var(--transition-duration-slow);
+}
+.header-inner {
+  position: relative;
+  display: flex;
+  width: inherit;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+      flex-direction: row-reverse;
+}
+.menu-button {
+  z-index: 99;
+}
+.backdrop {
+  position: absolute;
+  top: -0.5em;
+  left: -1em;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(1px);
+}
+@media (min-width: 768px) {
+  .header-inner {
+    padding: 0em 3em;
+  }
+  .menu-button,
+  .backdrop {
+    display: none;
+  }
+}

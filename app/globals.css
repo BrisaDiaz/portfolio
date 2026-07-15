@@ -1,26 +1,340 @@
-@import "tailwindcss";
+/* @import "tailwindcss"; */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --max-width: 1100px;
+  --max-width-blog: 900px;
+  --border-radius: 6px;
+  --font-mono:
+    ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono',
+    'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro',
+    'Fira Mono', 'Droid Sans Mono', 'Courier New', monospace;
+  --font-sm: 0.85rem;
+  --border-color: #ebe7de;
+  --contrast-color: rgb(252 246 236);
+  --contrast-color-dark: rgb(245 240 229);
+  --foreground: #fffaf0;
+  --heading-color: #0f172a;
+  --text-color: #334155;
+  --caption-color: #696969;
+  --primary-color: #7d5f13;
+  --primary-color-light: #947c3d;
+  --primary-color-dark: #6a5110;
+  --text-color-primary: #59430d;
+  --contrast-color-primary: #7d5f131a;
+  --secondary-color: var(--primary-color);
+  --secondary-color-light: var(--primary-color-light);
+  --secondary-color-dark: var(--primary-color-dark);
+  --text-color-secondary: var(--text-color-primary);
+  --contrast-color-secondary: var(--contrast-color-primary);
+  --alert-color: #bc3e31;
+  --transition-property-common:
+    background-color, border-color, color, fill, stroke, --opacity, box-shadow,
+    transform;
+  --transition-property-colors:
+    background-color, border-color, color, fill, stroke;
+  --transition-property-dimensions: width, height;
+  --transition-property-position: left, right, top, bottom;
+  --transition-property-background:
+    background-color, background-image, background-position;
+  --transition-easing-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --transition-easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --transition-easing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-duration-ultra-fast: 50ms;
+  --transition-duration-faster: 100ms;
+  --transition-duration-fast: 150ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 300ms;
+  --transition-duration-slower: 400ms;
+  --transition-duration-ultra-slow: 500ms;
+  --box-shadow-sm: 0 1px 3px var(--border-color), 0 1px 2px var(--border-color);
+  --box-shadow-md: 0 3px 6px var(--border-color), 0 3px 6px var(--border-color);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme='dark'] {
+  --border-color: #1e1b1b;
+  --contrast-color: #141111;
+  --contrast-color-dark: #181616;
+  --foreground: #0f0d0d;
+  --heading-color: #f3f4f6;
+  --text-color: #d1d5db;
+  --caption-color: #9ca3af;
+  --primary-color: #f7a21b;
+  --primary-color-light: #f8b344;
+  --primary-color-dark: #d28a17;
+  --text-color-primary: #f8b344;
+  --contrast-color-primary: #f7a31d1a;
+  --secondary-color: var(--primary-color);
+  --secondary-color-light: var(--primary-color-light);
+  --secondary-color-dark: var(--primary-color-dark);
+  --text-color-secondary: var(--text-color-primary);
+  --contrast-color-secondary: var(--contrast-color-primary);
+  --alert-color: #f64747;
 }
 
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  scroll-behavior: smooth;
+  transition: all linear var(--transition-duration-normal);
+  font-size: 14px;
+}
+
+html {
+  position: relative;
+  background-color: var(--foreground);
+  transition-property: background-color;
+  overflow-x: hidden;
+}
+html,
+body,
+footer,
+.header-inner {
+  max-width: var(--max-width);
+}
+html,
+body {
+  font-size: 16px;
+  color: var(--text-color);
+  margin: 0 auto;
+  transition-duration: var(--transition-duration-normal);
+}
+body {
+  background-color: transparent;
+}
+main {
+  padding: 3.5rem 0;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+section {
+  padding: 1.5em;
+}
+a,
+a:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+[id] {
+  scroll-margin-top: calc(68px + 1rem);
+}
+p {
+  line-height: 1.5em;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--heading-color);
+  margin: 0.5rem 0;
+  width: fit-content;
+  line-height: 1.3em;
+}
+h1,
+.h1-font {
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: -1px;
+  line-height: 1.1em;
+}
+h2,
+.h2-font {
+  font-size: 1.5rem;
+  margin: 0.7rem 0;
+  font-weight: 700;
+}
+h3,
+.h3-font {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+h4,
+.h4-font {
+  font-weight: 500;
+  font-size: 1rem;
+}
+ul,
+ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+image {
+  color: var(--text-color);
+  font-style: italic;
+}
+.list {
+  line-height: 1.5rem;
+  list-style-type: '-';
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin-left: 0.75rem;
+}
+.list__item {
+  padding-left: 1.5ch;
+}
+.list__item::marker {
+  color: var(--secondary-color-light);
+  font-weight: 700;
+}
+li::first-letter {
+  text-transform: uppercase;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: var(--foreground);
+  background-image: var(--bg-gradient);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--primary-color);
+  outline-offset: 1px;
+  border-radius: var(--border-radius);
+}
+
+.link:hover,
+.link:focus-visible,
+.link:focus,
+.link:focus-within {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--text-color-primary);
+}
+.link-box:focus-visible {
+  outline: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  background-color: var(--contrast-color);
+}
+
+.tooltip {
+  position: relative;
+  z-index: 10;
+}
+.tooltip:hover::before,
+.tooltip:focus-visible::before {
+  position: absolute;
+  width: fit-content;
+  color: var(--text-color);
+  font-weight: 400;
+  content: attr(data-tooltip);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  margin: 0.5em;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--foreground);
+  z-index: 100;
+  padding: 0.5rem;
+}
+.tooltip--left::before {
+  right: 100%;
+  transform: translateY(-50%);
+  top: 50%;
+  margin: 0 0.5em !important;
+}
+.tooltip--right::before {
+  left: 100%;
+  transform: translateY(-50%);
+  top: 50%;
+  margin: 0 0.5em !important;
+}
+.tooltip--top::before {
+  transform: translateX(-50%);
+}
+.tooltip--bottom::before {
+  transform: translateX(-50%);
+}
+.tooltip--bottom-left::before,
+.tooltip--top-left::before {
+  right: 100%;
+  margin-right: 0 !important;
+}
+.tooltip--bottom-right::before,
+.tooltip--top-right::before {
+  left: 100%;
+  margin-left: 0 !important;
+}
+.tooltip--bottom-to-left::before,
+.tooltip--top-to-left::before {
+  left: 0;
+  transform: translateX(-50%);
+  margin-right: 0 !important;
+}
+.tooltip--bottom-to-right::before,
+.tooltip--top-to-right::before {
+  right: 0;
+  transform: translateX(50%);
+  margin-left: 0 !important;
+}
+.tooltip--bottom-to-left::before,
+.tooltip--bottom-to-right::before,
+.tooltip--bottom-right::before,
+.tooltip--bottom-left::before,
+.tooltip--bottom::before {
+  top: 100%;
+}
+.tooltip--top-to-left::before,
+.tooltip--top-to-right::before,
+.tooltip--top-right::before,
+.tooltip--top-left::before,
+.tooltip--top::before {
+  bottom: 100%;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    color-scheme: dark;
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 425px) {
+  section {
+    padding: 2.5em 2em;
+  }
+}
+@media (min-width: 768px) {
+  * {
+    font-size: 16px;
+  }
+  *::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--contrast-color-dark);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+  }
+  h1,
+  .h1-font {
+    font-size: 2em;
+  }
+  h2,
+  .h2-font {
+    font-size: 1.5em;
+  }
+  h3,
+  .h3-font {
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  section {
+    padding: 3em;
+  }
+}
+@media (min-width: 1024px) {
+  h1,
+  .h1-fon {
+    font-size: 2.7em;
+  }
 }

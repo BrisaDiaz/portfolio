@@ -19,7 +19,33 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ],
+      "@data": [
+        "./src/data/index"
+      ],
+      "@types": [
+        "./src/types.ts"
+      ],
+      "@hooks": [
+        "./src/hooks/index"
+      ],
+      "@/components*": [
+        "./src/components*"
+      ],
+      "@/ui*": [
+        "./src/ui*"
+      ],
+      "@/utils*": [
+        "./src/utils*"
+      ],
+      "@/providers*": [
+        "./src/providers*"
+      ],
+      "@/services*": [
+        "./src/services*"
+      ]
     }
   },
   "include": [
