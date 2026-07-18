@@ -17,7 +17,7 @@
   outline: 2px solid transparent;
 }
 .project__link:hover {
-  outline-color: var(--contrast-color-primary);
+  box-shadow: 0 0 0 1px var(--contrast-color-primary);
 }
 @media (min-width: 768px) {
   .projects__container {

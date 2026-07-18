@@ -15,3 +15,15 @@
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+.card:hover {
+  background-color: var(--contrast-color);
+  box-shadow: 0 0 0 1px var(--contrast-color-primary);
+
+}
+
+.card a{
+  border-radius: var(--border-radius);
+}
+.card a:focus {
+outline: 2px solid var(--primary-color)
+}
