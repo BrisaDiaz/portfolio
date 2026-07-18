@@ -29,6 +29,13 @@
   color: var(--text-color);
   font-size: 0.85rem;
   margin: 1em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4; /* Change this integer to your desired line count */
+  /* Hides the text that overflows past the line limit */
+  overflow: hidden;
+  /* Future-proofing for standard unprefixed support */
+  line-clamp: 4; 
 }
 .project__summary::first-letter {
   text-transform: uppercase;
