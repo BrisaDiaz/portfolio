@@ -20,6 +20,7 @@
   margin: 0;
 }
 .introduction__subtitle {
+  position: relative;
   font-size: 0.5em;
   color: var(--text-color-primary);
   font-weight: 700;
@@ -30,9 +31,40 @@
   padding: 0 1em;
   border-right: 2px solid;
   border-bottom: 2px solid;
-  position: relative;
   line-height: 2.25em;
+  background-color: var(--foreground);
 }
+.introduction__subtitle-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-conic-gradient(from var(--a)
+  ,var(--primary-color-light) 0%,var(--primary-color-light) 5%, transparent 5%, transparent 40%,var(--primary-color-light) 50%);
+  animation: animate 4s linear infinite;
+  left: -2px;
+  bottom: -2px;
+  border-radius: inherit;
+  box-sizing: content-box;
+  padding: 2px;
+  z-index: -1;
+}
+
+@property --a 
+{
+syntax: '<angle>';
+inherits: false;
+initial-value: 0deg;
+}
+
+@keyframes animate {
+  0%{
+    --a: 0deg;
+  }
+  100%{
+    --a: 360deg;
+  }
+}
+
 .introduction__subtitle::before {
   position: absolute;
   content: ' ';

@@ -37,6 +37,7 @@ export default function HeroSection({ data }: { data?: HeroData | null }) {
         <h1 className={styles['introduction__title']}>
           <span className={styles['introduction__subtitle']}>
             {data?.subtitle}
+            <span className={styles['introduction__subtitle-inner']} />
           </span>
           <br />
           {data?.title}
