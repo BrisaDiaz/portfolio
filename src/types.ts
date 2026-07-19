@@ -1,7 +1,8 @@
 export interface Caption {
-  src: string
-  alt: string
-  placeholder?: string
+  src: string;
+  alt: string;
+  placeholder?: string;
+  width: 'full' | 'auto';
 }
 
 export type TechCategory =

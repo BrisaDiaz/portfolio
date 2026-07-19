@@ -104,6 +104,11 @@ initial-value: 0deg;
   border-radius: inherit;
   border: 1px solid var(--border-color);
 }
+
+.full-width {
+  width: 100% !important;
+}
+
 .screenshots__wrapper {
   margin: 0.5em;
   padding: 0.5rem;

@@ -204,11 +204,11 @@ const Project: NextPage<Props> = async (pageProps) => {
 
           {project?.captions.map((img) => (
             <div
-              className={styles['screenshots__wrapper']}
+              className={`${styles['screenshots__wrapper']} ${img.width === 'full' ? styles['full-width'] : ''}`}
               key={img.src}
             >
               <Image
-                className={styles['screenshots']}
+                className={`${styles['screenshots']} ${img.width === 'full' ? styles['full-width'] : ''}`}
                 src={img.src}
                 alt={img.src}
                 width={900}
