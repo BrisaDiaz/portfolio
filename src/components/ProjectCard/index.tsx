@@ -1,24 +1,52 @@
-import styles from './styles.module.css'
-import { Pulse } from '@/components/SVG'
-import { ProjectStatus } from '@types'
+'use client';
+
+import styles from './styles.module.css';
+import { Pulse } from '@/components/SVG';
+import { ProjectStatus } from '@types';
+import { useEffect, useRef, useState } from 'react';
 
 export interface Project {
-  id: number
-  slug: string
-  title: string
-  subtitle: string
-  summary: string
-  logo: React.ReactNode
-  status: ProjectStatus
+  id: number;
+  slug: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  logo: React.ReactNode;
+  status: ProjectStatus;
 }
 interface Props extends React.HTMLAttributes<HTMLElement> {
-  data: Project
+  data: Project;
 }
 export default function Project(props: Props) {
-  const { data, className, ...other } = props
+  const { data, className, ...other } = props;
+  const [isInView, setIsInView] = useState(false);
+  const elementRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          // Disconnect observer after it triggers once
+          if (elementRef.current) observer.unobserve(elementRef.current);
+        }
+      },
+      { threshold: 0.2 }, // Triggers when 20% visible
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <article {...other} className={`${styles['project']} ${className ?? ''}`}>
+    <article
+      ref={elementRef}
+      {...other}
+      className={`${styles['project']} ${className ?? ''} slide-box ${isInView ? 'visible' : ''}`}
+    >
       <div className={styles['project__header']}>
         <div className={styles['project__logo']}>{data.logo}</div>
         <div>
@@ -39,5 +67,5 @@ export default function Project(props: Props) {
       </div>
       <p className={styles['project__summary']}>{data.summary}</p>
     </article>
-  )
+  );
 }
