@@ -48,15 +48,23 @@ const TagManager = forwardRef(
       label,
       ...other
     } = props
+    const onTagsChangeRef = useRef(onTagsChange)
+    onTagsChangeRef.current = onTagsChange
+
     const [inputValue, setInputValue] = useState<string>('')
     const [isFocused, setIsFocused] = useState<boolean>(false)
 
     const [suggestions, setSuggestions] = useState<string[]>(suggestedTags)
     const [tags, setTags] = useState<string[]>(defaultTags)
 
+    const isMounted = useRef(false)
     useEffect(() => {
-      onTagsChange?.(tags)
-    }, [onTagsChange, tags])
+      if (!isMounted.current) {
+        isMounted.current = true
+        return
+      }
+      onTagsChangeRef.current?.(tags)
+    }, [tags])
 
     useEffect(() => {
       setSuggestions(suggestedTags)

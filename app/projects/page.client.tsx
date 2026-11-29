@@ -1,6 +1,6 @@
 'use client';
 import styles from './styles.module.css';
-import { useState, useRef, useCallback} from 'react';
+import { useState, useRef, useCallback } from 'react';
 import TagManger, { TagManagerRefType } from '@/components/TagManager';
 import Select, { SelectOption } from '@/components/Select';
 import Badge from '@/components/Badge';
@@ -33,6 +33,10 @@ export default function Projects(props: PageProps) {
   const pathname = usePathname();
   const router = useRouter();
 
+  // Ref para acceder siempre al valor más reciente sin que sea dependencia de useCallback
+  const searchParamsRef = useRef(searchParams);
+  searchParamsRef.current = searchParams;
+
   const [displayedProjects, setDisplayProjects] =
     useState<Project[]>(defaultProjects);
   const [suggestions, setSuggestions] = useState(filters[defaultFilter].tags);
@@ -41,8 +45,8 @@ export default function Projects(props: PageProps) {
 
   const handleSearch = useCallback(
     async (tags: string[]) => {
-      setCurrentTags(tags); // Update state when tags change
-      const params = new URLSearchParams(searchParams);
+      setCurrentTags(tags);
+      const params = new URLSearchParams(searchParamsRef.current);
       const key = 'tags';
       if (tags.length) {
         const urlTags = tags.join(',');
@@ -52,20 +56,19 @@ export default function Projects(props: PageProps) {
       } else {
         params.delete(key);
         setDisplayProjects([]);
-        params.delete(key);
       }
-      router.replace(`${pathname}?${params.toString()}`);
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     },
-    [pathname, projects, router, searchParams],
+    [pathname, projects, router],
   );
 
-  function handleFilterChange<ProjectsTagType>(filter: ProjectsTagType) {
+  const handleFilterChange = useCallback(function <T>(filter: T) {
     setSuggestions(filters[filter as keyof ProjectsFilterTags].tags);
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParamsRef.current);
     const key = 'filter';
     params.set(key, filter as string);
-    router.replace(`${pathname}?${params.toString()}`);
-  }
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, [filters, pathname, router]);
 
   const onDeleteTag = (tag: string) => {
     tagManagerRef.current?.removeTag(tag);
@@ -73,7 +76,7 @@ export default function Projects(props: PageProps) {
     setCurrentTags((prevTags) => prevTags.filter((t) => t !== tag));
     // Also update the URL and displayed projects
     const updatedTags = currentTags.filter((t) => t !== tag);
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParamsRef.current);
     const key = 'tags';
     if (updatedTags.length) {
       const urlTags = updatedTags.join(',');
@@ -84,7 +87,7 @@ export default function Projects(props: PageProps) {
       params.delete(key);
       setDisplayProjects([]);
     }
-    router.replace(`${pathname}?${params.toString()}`);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   // Use state instead of ref for rendering

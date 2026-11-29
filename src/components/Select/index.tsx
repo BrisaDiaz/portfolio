@@ -1,5 +1,5 @@
 'use client'
-import { forwardRef, useId, useEffect } from 'react'
+import { forwardRef, useId, useEffect, useRef } from 'react'
 import styles from './styles.module.css'
 import ListBox, { Option, OptionProps } from '@/components/ListBox'
 import { DropDown } from '@/components/SVG'
@@ -54,9 +54,17 @@ const Select = forwardRef(
       triggerRef,
     } = useSelect()
 
+    const onChangeRef = useRef(onChange)
+    onChangeRef.current = onChange
+
+    const isMounted = useRef(false)
     useEffect(() => {
-      onChange?.(selectedValue)
-    }, [onChange, selectedValue])
+      if (!isMounted.current) {
+        isMounted.current = true
+        return
+      }
+      onChangeRef.current?.(selectedValue)
+    }, [selectedValue])
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
       if (e.key == 'Tab') {
