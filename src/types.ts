@@ -25,27 +25,28 @@ export type TechStack = {
 }
 export type ProjectStatus = 'Active' | 'Archived' | 'Paused' | 'Abandoned'
 export interface Project {
-  id: number
-  slug: string
-  color?: string
-  background?: string
-  title: string
-  subtitle: string
-  status: ProjectStatus
-  summary: string
-  icon: Caption
-  captions: Caption[]
+  id: number;
+  slug: string;
+  date: string;
+  color?: string;
+  background?: string;
+  title: string;
+  subtitle: string;
+  status: ProjectStatus;
+  summary: string;
+  icon: Caption;
+  captions: Caption[];
   technologies: {
-    [key in TechCategory]?: string[]
-  }
-  features: string[]
+    [key in TechCategory]?: string[];
+  };
+  features: string[];
   credentials?: {
-    email: string
-    password: string
-  }
-  source_code?: string
-  demo?: string
-  tags: string[]
+    email: string;
+    password: string;
+  };
+  source_code?: string;
+  demo?: string;
+  tags: string[];
 }
 
 export type ProjectsTagType = 'technologies' | 'topics'

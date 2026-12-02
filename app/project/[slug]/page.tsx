@@ -105,9 +105,12 @@ const Project: NextPage<Props> = async (pageProps) => {
               alt={project?.icon?.alt}
             />
           </div>
-          <div>
+          <div className={`${styles['header_container']}`}>
             <h1 className={`${styles['title']}`}>{project?.title}</h1>
-            <h2 className={`${styles['subtitle']}`}>{project?.subtitle}</h2>
+            <div className={`${styles['header_container-inner']}`}>
+              <h2 className={`${styles['subtitle']}`}>{project?.subtitle}</h2>
+              <span className={`${styles['date']}`}>{project?.date}</span>
+            </div>
           </div>
         </div>
         <div>

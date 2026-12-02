@@ -1,13 +1,14 @@
 'use client';
 
 import styles from './styles.module.css';
-import { Pulse } from '@/components/SVG';
+// import { Pulse } from '@/components/SVG';
 import { ProjectStatus } from '@types';
 import { useEffect, useRef, useState } from 'react';
 
 export interface Project {
   id: number;
   slug: string;
+  date: string;
   title: string;
   subtitle: string;
   summary: string;
@@ -40,7 +41,6 @@ export default function Project(props: Props) {
 
     return () => observer.disconnect();
   }, []);
-
   return (
     <article
       ref={elementRef}
@@ -49,12 +49,15 @@ export default function Project(props: Props) {
     >
       <div className={styles['project__header']}>
         <div className={styles['project__logo']}>{data.logo}</div>
-        <div>
+        <div className={styles['project__header_inner']}>
           <span className={styles['project__subtitle']}>{data.subtitle}</span>
 
-          <h3 className={styles['project__title']}>{data.title}</h3>
+          <div className={styles['project__title_container']}>
+            <h3 className={styles['project__title']}>{data.title}</h3>
+            <span className={styles['project__date']}>{data.date}</span>
+          </div>
         </div>
-        {data.status ? (
+        {/* {data.status ? (
           <span
             className={`tooltip tooltip--left ${styles['project__status']}`}
             data-tooltip={data.status}
@@ -63,7 +66,7 @@ export default function Project(props: Props) {
           </span>
         ) : (
           <></>
-        )}
+        )} */}
       </div>
       <p className={styles['project__summary']}>{data.summary}</p>
     </article>

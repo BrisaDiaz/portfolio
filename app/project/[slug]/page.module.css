@@ -72,9 +72,25 @@ initial-value: 0deg;
   color: var(--text-color-secondary);
   margin: 0 0 0.5rem;
 }
+.header_container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.header_container-inner {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
 .subtitle {
   margin: 0;
   line-height: 1em;
+}
+.date {
+  color: var(--caption-color);
 }
 .title,
 .section__title {

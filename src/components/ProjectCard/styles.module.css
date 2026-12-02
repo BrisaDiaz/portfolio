@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   z-index: 1;
+  width: 100%;
 }
 .project__header {
   display: flex;
@@ -16,8 +17,22 @@
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.5rem;
 }
+.project__header_inner{
+  width: 100%;
+  gap: 1rem;
+}
 .project__subtitle {
   text-transform: uppercase;
+  font-size: 0.8em;
+  color: var(--caption-color);
+}
+.project__title_container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.project__date{
   font-size: 0.8em;
   color: var(--caption-color);
 }

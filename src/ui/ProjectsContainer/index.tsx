@@ -47,6 +47,7 @@ const ProjectsContainer = forwardRef(
                 slug: project.slug,
                 summary: project.summary,
                 status: project.status,
+                date: project.date
               }}
             />
           </NextLink>
