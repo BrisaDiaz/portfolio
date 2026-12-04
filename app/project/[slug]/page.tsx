@@ -25,7 +25,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { id } = await searchParams;
-
+  
   const project = await fetchProjectById(parseInt(id));
 
   const parentMetadata = await parent;
@@ -208,17 +208,17 @@ const Project: NextPage<Props> = async (pageProps) => {
           {project?.captions.map((img) => (
             <div
               className={`${styles['screenshots__wrapper']} ${img.width === 'full' ? styles['full-width'] : ''}`}
-              key={img.src}
+              key={img?.src}
             >
               <Image
                 className={`${styles['screenshots']} ${img.width === 'full' ? styles['full-width'] : ''}`}
-                src={img.src}
-                alt={img.src}
+                src={img?.src}
+                alt={img?.src}
                 width={900}
                 height={1200}
                 placeholder='blur'
                 loading='lazy'
-                blurDataURL={img?.placeholder || img.src}
+                blurDataURL={img?.placeholder || img?.src}
               />
             </div>
           ))}

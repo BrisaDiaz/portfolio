@@ -85,7 +85,7 @@ export function getProjectListSchema(projects: Project[]) {
       item: {
         '@type': 'SoftwareApplication',
         name: project.title,
-        image: project.captions[0].src,
+        image: project.captions[0]?.src || '',
         mainEntityOfPage: `${BASE_META.siteUrl}/project/${project.slug}`,
         url: `${BASE_META.siteUrl}/project/${project.slug}`,
         sameAs: [project.demo, project.source_code],
@@ -96,36 +96,25 @@ export function getProjectListSchema(projects: Project[]) {
         },
       },
     })),
-  }
-  return JSON.stringify(schema)
+  };
+  return JSON.stringify(schema);
 }
 export interface TechListItem {
-  '@type': string
-  position: number
+  '@type': string;
+  position: number;
   item: {
-    name: string
-    description: string
-    sameAs: string[]
-  }
+    name: string;
+    description: string;
+    sameAs: string[];
+  };
 }
 export function getTechnologiesSchema(technologies: TechStack[]) {
-  let techList: TechListItem[] = []
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'technologies',
-    description:
-      'Technologies and tools used during the software development process.',
-    numberOfItems: techList.length,
-    itemListElement: techList,
-  }
-
-  technologies.forEach((group) => {
-    const partial = group.technologies.map((tech, index) => ({
+  const itemListElement: TechListItem[] = technologies.flatMap((group) =>
+    group.technologies.map((tech, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
-        name: group.category,
+        name: tech.name ?? group.category,
         description:
           group.category === 'language'
             ? 'programming language'
@@ -136,12 +125,21 @@ export function getTechnologiesSchema(technologies: TechStack[]) {
               } tool`,
         sameAs: [tech.doc_url],
       },
-    }))
-    techList = [...techList, ...partial]
-  })
-  return JSON.stringify(schema)
-}
+    })),
+  );
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'technologies',
+    description:
+      'Technologies and tools used during the software development process.',
+    numberOfItems: itemListElement.length,
+    itemListElement,
+  };
+
+  return JSON.stringify(schema);
+}
 export function getProjectSchema(project: Project) {
   const schema = {
     '@context': 'https://schema.org',
@@ -151,7 +149,7 @@ export function getProjectSchema(project: Project) {
       '@type': 'Person',
       name: BASE_META.author,
     },
-    image: project.captions[0].src,
+    image: project.captions[0]?.src || '',
     alternateName: project.subtitle,
     sameAs: [
       `${BASE_META.siteUrl}/project/${project.slug}?id=${project.id}`,
@@ -160,6 +158,6 @@ export function getProjectSchema(project: Project) {
     ],
     keywords: project.tags,
     description: project.summary + '\nFeatures: ' + project.features.join(''),
-  }
-  return JSON.stringify(schema)
+  };
+  return JSON.stringify(schema);
 }

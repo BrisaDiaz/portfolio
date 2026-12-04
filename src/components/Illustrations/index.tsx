@@ -11,3 +11,4 @@ export { default as Mocasa } from './Mocasa'
 export { default as Portfolio } from './Portfolio'
 export { default as Logo } from './Logo'
 export { default as Akade } from './Akade';
+export { default as QueueLab } from './QueueLab';

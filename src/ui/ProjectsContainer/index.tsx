@@ -16,6 +16,7 @@ import {
   Wikifit,
   Portfolio,
   Akade,
+  QueueLab,
 } from '@/components/Illustrations';
 
 interface ProjectsContainerProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -47,7 +48,7 @@ const ProjectsContainer = forwardRef(
                 slug: project.slug,
                 summary: project.summary,
                 status: project.status,
-                date: project.date
+                date: project.date,
               }}
             />
           </NextLink>
@@ -63,6 +64,7 @@ function ProjectLogo({ name }: { name: string }) {
   if (name == 'pinterest-clone')
     return <PinterestClone fill='var(--primary-color)' />;
   if (name == 'akade') return <Akade fill='var(--primary-color)' />;
+  if (name == 'queuelab') return <QueueLab fill='var(--primary-color)' />;
   if (name == 'randgen') return <RandGen fill='var(--primary-color)' />;
   if (name == 'mocasa') return <Mocasa fill='var(--primary-color)' />;
   if (name == 'smart-buy') return <SmartBuy fill='var(--primary-color)' />;

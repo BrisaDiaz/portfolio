@@ -26,6 +26,7 @@ export type TechStack = {
 export type ProjectStatus = 'Active' | 'Archived' | 'Paused' | 'Abandoned'
 export interface Project {
   id: number;
+  visible: boolean;
   slug: string;
   date: string;
   color?: string;
