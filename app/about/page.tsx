@@ -23,19 +23,22 @@ const About = async () => {
       <section className={styles['page']}>
         <div className={styles['heading__container']}>
           <h1 className={styles['summary__title']}>{'Get to know me'}</h1>
-          <ButtonLink
-            target='_blank'
-            data-tooltip='Download CV'
+          <a
             rel='noreferrer'
-            aria-label='download cv'
             href={about?.resume}
-            className={`tooltip tooltip--left ${styles['download-button']}`}
-            download
-            isIconButton={true}
-            color='primary'
           >
-            <Archive />
-          </ButtonLink>
+            <ButtonLink
+              data-tooltip='Download CV'
+              target='_blank'
+              aria-label='download cv'
+              className={`tooltip tooltip--left ${styles['download-button']}`}
+              download
+              isIconButton={true}
+              color='primary'
+            >
+              <Archive />
+            </ButtonLink>
+          </a>
         </div>
 
         <article className={styles['summary__section']}>
@@ -57,7 +60,10 @@ const About = async () => {
           </div>
           <ul className={`list ${styles['achievements__list']}`}>
             {about.achievements.map((achievement: string) => (
-              <li key={achievement} className='list__item'>
+              <li
+                key={achievement}
+                className='list__item'
+              >
                 {achievement}
               </li>
             ))}
@@ -104,7 +110,10 @@ const About = async () => {
             </div>
             <ul className={styles['timeline']}>
               {about.education.map((edu) => (
-                <li key={edu.studies} className={styles['timeline__item']}>
+                <li
+                  key={edu.studies}
+                  className={styles['timeline__item']}
+                >
                   <p className={`h4-font ${styles['timeline__item-title']}`}>
                     {edu.institution}
                   </p>
@@ -127,7 +136,10 @@ const About = async () => {
             </div>
             <ul className={styles['timeline']}>
               {about.certifications.map((cer) => (
-                <li key={cer.studies} className={styles['timeline__item']}>
+                <li
+                  key={cer.studies}
+                  className={styles['timeline__item']}
+                >
                   <p className={`h4-font ${styles['timeline__item-title']}`}>
                     {cer.institution}
                   </p>
@@ -150,7 +162,10 @@ const About = async () => {
           <ul className={styles['language-list']}>
             {about.languages.map(
               (language: { name: string; level: string }) => (
-                <li key={language.name} className={styles['timeline__item']}>
+                <li
+                  key={language.name}
+                  className={styles['timeline__item']}
+                >
                   <p className={`h4-font ${styles['timeline__item-title']}`}>
                     {language.name}
                   </p>
@@ -158,13 +173,13 @@ const About = async () => {
                     {language.level}
                   </span>
                 </li>
-              )
+              ),
             )}
           </ul>
         </article>
       </section>
     </main>
-  )
+  );
 }
 
 export default About
