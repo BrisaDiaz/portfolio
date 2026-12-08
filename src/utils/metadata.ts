@@ -1,13 +1,13 @@
 import { Project, TechStack } from '@types'
 
 export const BASE_META = {
-  title: 'Brisa Díaz | Full-Stack Developer & Frontend Development Specialist',
+  title: 'Brisa Díaz | Full Stack Developer & Data/AI Enthusiast',
   siteName: 'Brisa Díaz | Portfolio',
   author: 'Brisa Díaz',
   role: 'full-stack developer',
   knowledge: 'web development',
   description:
-    "I'm enthusiastic full-stack web developer, specialized in frontend performance, accessibility and SEO.",
+    'Full-stack developer and Information Systems Engineering student focused on performance, accessibility, and SEO, with a growing interest in Data Science and AI.',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
   twitterUser: '@Brisa_A_Diaz',
   email: 'brisaabigaildiaz2000@gmail.com',
@@ -16,7 +16,7 @@ export const BASE_META = {
     'https://github.com/BrisaDiaz',
     'https://mobile.twitter.com/Brisa_A_Diaz',
   ],
-}
+};
 
 export function getWebsiteSchema() {
   const schema = {
