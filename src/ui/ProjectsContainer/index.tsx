@@ -49,6 +49,7 @@ const ProjectsContainer = forwardRef(
                 summary: project.summary,
                 status: project.status,
                 date: project.date,
+                preview: project?.preview || project.captions[0]?.src,
               }}
             />
           </NextLink>

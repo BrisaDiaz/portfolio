@@ -36,6 +36,7 @@ export interface Project {
   status: ProjectStatus;
   summary: string;
   icon: Caption;
+  preview?: string;
   captions: Caption[];
   technologies: {
     [key in TechCategory]?: string[];
