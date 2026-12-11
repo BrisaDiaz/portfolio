@@ -31,9 +31,11 @@
 .table__title,
 .table--double-entry .table__head .table__row-item:first-child {
   border-right: 1px solid transparent;
+  width: min-content;
 }
 .table--double-entry .table__body .table__row-item:first-child {
   border-right: 1px solid var(--border-color);
+  width: min-content;
 }
 .table--bordered .table__row-item:not(:last-child) {
   border-right: 1px solid var(--border-color);
@@ -41,6 +43,7 @@
 
 .table--sm .table__row-item {
   font-size: 0.9rem;
+  width: 100%;
 }
 .table--sm .table__head .table__row-item,
 .table--sm .table__row-item {
