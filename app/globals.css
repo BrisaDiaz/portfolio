@@ -168,7 +168,7 @@ image {
 }
 .list {
   line-height: 1.5rem;
-  list-style-type: '-';
+  list-style-type: '✓';
   display: flex;
   flex-direction: column;
   gap: 0.5em;
