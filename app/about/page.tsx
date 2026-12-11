@@ -1,5 +1,5 @@
-import styles from './page.module.css'
-import { Metadata } from 'next'
+import styles from './page.module.css';
+import { Metadata } from 'next';
 import {
   School,
   Work,
@@ -7,17 +7,17 @@ import {
   Rocket,
   Ribbon,
   Archive,
-} from '@/components/SVG'
-import { getAboutInfo } from '@/services/about'
-import { notFound } from 'next/navigation'
-import { ButtonLink } from '@/components/Button'
+} from '@/components/SVG';
+import { getAboutInfo } from '@/services/about';
+import { notFound } from 'next/navigation';
+import { ButtonLink } from '@/components/Button';
 export const metadata: Metadata = {
   title: 'About',
-}
+};
 
 const About = async () => {
-  const about = await getAboutInfo()
-  if (!about) return notFound()
+  const about = await getAboutInfo();
+  if (!about) return notFound();
   return (
     <main>
       <section className={styles['page']}>
@@ -76,7 +76,7 @@ const About = async () => {
               <h2>Experience</h2>
             </div>
             <ul className={styles['timeline']}>
-              {about.experience.map((work) => (
+              {about.experience?.map((work) => (
                 <li
                   className={styles['timeline__item']}
                   key={work.time_frame + work.company}
@@ -88,9 +88,12 @@ const About = async () => {
                     <p>{`${work.company} - ${work.location}`}</p>
                     <p>{work.time_frame}</p>
                   </div>
-                  <ul className={styles['list']}>
+                  <ul className={`list ${styles['responsibilities_list']}`}>
                     {work.responsibilities.map((task: string) => (
-                      <li key={task}>
+                      <li
+                        key={task}
+                        className='list__item'
+                      >
                         <p>{task}</p>
                       </li>
                     ))}
@@ -119,7 +122,7 @@ const About = async () => {
                   </p>
                   <div className={styles['item__meta']}>
                     <p>{edu.studies}</p>
-                    <p>{edu.time_frame}</p>
+                    {edu?.time_frame ? <p>{edu?.time_frame}</p> : <></>}
                   </div>
                 </li>
               ))}
@@ -128,7 +131,7 @@ const About = async () => {
         ) : (
           <></>
         )}
-        {about?.certifications?.length ? (
+        {about.certifications?.length ? (
           <article>
             <div className={styles['section__title']}>
               <Ribbon className={styles['section__svg']} />
@@ -180,6 +183,6 @@ const About = async () => {
       </section>
     </main>
   );
-}
+};
 
-export default About
+export default About;
