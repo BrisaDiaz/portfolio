@@ -3,8 +3,8 @@ import type { Metadata, ResolvingMetadata } from 'next';
 import Image from 'next/image';
 import { NextPage } from 'next';
 import { notFound } from 'next/navigation';
-import Link from '@/components/Link';
 import Badge from '@/components/Badge';
+import { ButtonLink } from '@/components/Button';
 import Table, {
   TableHead,
   TableBody,
@@ -14,6 +14,7 @@ import Table, {
 } from '@/components/Table';
 import { fetchProjectById } from '@/services/projects';
 import { BASE_META, getProjectSchema } from '@/utils/metadata';
+import { SVGProps } from 'react';
 
 export interface Props {
   params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { id } = await searchParams;
-  
+
   const project = await fetchProjectById(parseInt(id));
 
   const parentMetadata = await parent;
@@ -122,28 +123,26 @@ const Project: NextPage<Props> = async (pageProps) => {
           <ul className={styles['links__container']}>
             {project?.demo && (
               <li>
-                <Link
-                  external={true}
+                <a
+                  target='_blank'
                   href={project?.demo}
-                  primary={true}
-                  btn={true}
-                  className='link'
                 >
-                  Live Demo
-                </Link>
+                  <ButtonLink color='primary'>
+                    <PlaySVG /> Live Demo
+                  </ButtonLink>
+                </a>
               </li>
             )}
             {project?.source_code && (
               <li>
-                <Link
-                  external={true}
-                  className='link'
+                <a
+                  target='_blank'
                   href={project?.source_code}
-                  primary={true}
-                  btn={true}
                 >
-                  Repository
-                </Link>
+                  <ButtonLink variant='outline'>
+                    <CodeSVG /> Repository
+                  </ButtonLink>
+                </a>
               </li>
             )}
           </ul>
@@ -156,8 +155,13 @@ const Project: NextPage<Props> = async (pageProps) => {
             fullWidth={true}
           >
             <TableHead>
-              {['', 'technologies'].map((title) => (
-                <TableHeadCell key={title}>{title}</TableHeadCell>
+              {['technologies'].map((title) => (
+                <TableHeadCell
+                  colSpan={2}
+                  key={title}
+                >
+                  {title}
+                </TableHeadCell>
               ))}
             </TableHead>
             <TableBody>
@@ -229,3 +233,43 @@ const Project: NextPage<Props> = async (pageProps) => {
 };
 
 export default Project;
+
+const PlaySVG = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    stroke='currentColor'
+    fill='none'
+    strokeWidth={2}
+    viewBox='0 0 24 24'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    height='200px'
+    width='200px'
+    xmlns='http://www.w3.org/2000/svg'
+    {...props}
+  >
+    <circle
+      cx={12}
+      cy={12}
+      r={10}
+    />
+    <polygon points='10 8 16 12 10 16 10 8' />
+  </svg>
+);
+const CodeSVG = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    stroke='currentColor'
+    fill='none'
+    strokeWidth={2}
+    viewBox='0 0 24 24'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    height='200px'
+    width='200px'
+    xmlns='http://www.w3.org/2000/svg'
+    {...props}
+  >
+    <path d='m18 16 4-4-4-4' />
+    <path d='m6 8-4 4 4 4' />
+    <path d='m14.5 4-5 16' />
+  </svg>
+);
