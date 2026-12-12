@@ -21,8 +21,11 @@
 .project__preview-image {
 width: 100% !important;
 height: auto !important;
+filter: grayscale(1);
 }
-
+.project:hover .project__preview-image{
+  filter: grayscale(0);
+}
 .project__header {
   display: flex;
   width: 100%;
