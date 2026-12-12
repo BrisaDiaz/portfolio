@@ -95,7 +95,9 @@ export const TableHeadCell = forwardRef<
     </th>
   );
 });
-TableHeadCell.displayName = 'TableHeadCell'export const TableCell = forwardRef(
+TableHeadCell.displayName = 'TableHeadCell';
+
+export const TableCell = forwardRef(
   (
     props: React.HTMLAttributes<HTMLTableHeaderCellElement>,
     ref?: React.LegacyRef<HTMLTableHeaderCellElement>,
