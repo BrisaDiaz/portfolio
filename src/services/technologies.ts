@@ -6,7 +6,7 @@ const BASE_URL = 'https://api.npoint.io/5b5ac9422e8d33a9e00d';
 
 async function getTechStack(): Promise<TechStack[] | null> {
   try {
-    const res = await fetch(BASE_URL, { cache: 'no-store' });
+    const res = await fetch(BASE_URL);
     const data = await res.json();
     const logoMap = await getLogosMap();
     const sorted = data.sort((a: TechStack, b: TechStack) => a.id < b.id);

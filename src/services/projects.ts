@@ -3,7 +3,7 @@ const BASE_URL = 'https://api.npoint.io/cd0d57abcbf2d83157be'
 
 async function getProjects(): Promise<Project[]> {
   try {
-    const res = await fetch(BASE_URL, { cache: 'no-store' });
+    const res = await fetch(BASE_URL);
     const data = await res.json();
     return data.filter((project: Project) => project.visible).reverse();
   } catch (error) {
