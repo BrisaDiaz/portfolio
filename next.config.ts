@@ -30,6 +30,22 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'i.postimg.cc',
       },
+      {
+        protocol: 'https',
+        hostname: 'https://www.svgrepo.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'https://thesvg.org',
+      },
+      {
+        protocol: 'https',
+        hostname: 'https://cdn.worldvectorlogo.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'https://mermaid.js.org',
+      },
     ],
   },
 };

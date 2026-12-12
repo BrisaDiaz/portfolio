@@ -4,6 +4,7 @@ import styles from './styles.module.css';
 import Badge from '@/components/Badge';
 import { TechStack } from '@types';
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 
 interface Props extends React.HTMLAttributes<HTMLElement> {
   data: TechStack;
@@ -51,6 +52,17 @@ export default function TechCard(props: Props) {
               size='sm'
               color='secondary'
             >
+              {tech.logo_url ? (
+                <Image
+                  width={12}
+                  height={12}
+                  style={{ marginRight: '0.4rem' }}
+                  alt={tech.logo_key}
+                  src={tech.logo_url}
+                />
+              ) : (
+                <></>
+              )}
               {tech.name}
             </Badge>
           </a>

@@ -15,15 +15,16 @@ export type TechCategory =
   | 'other'
 
 export type TechStack = {
-  id: number
-  category: string
+  id: number;
+  category: string;
   technologies: {
-    name: string
-    logo_name: string
-    doc_url: string
-  }[]
-}
-export type ProjectStatus = 'Active' | 'Archived' | 'Paused' | 'Abandoned'
+    name: string;
+    logo_key: string;
+    doc_url: string;
+    logo_url?: string;
+  }[];
+};
+export type ProjectStatus = 'Active' | 'Archived' | 'Paused' | 'Abandoned';
 export interface Project {
   id: number;
   visible: boolean;
@@ -51,64 +52,68 @@ export interface Project {
   tags: string[];
 }
 
-export type ProjectsTagType = 'technologies' | 'topics'
+export type ProjectsTagType = 'technologies' | 'topics';
 
 export type ProjectsTags = {
-  [key in ProjectsTagType]: string[]
-}
+  [key in ProjectsTagType]: string[];
+};
 export type ProjectsFilterTags = {
   [key in ProjectsTagType]: {
-    tags: string[]
-    label: string
-  }
-}
+    tags: string[];
+    label: string;
+  };
+};
 
 export interface Link {
-  name: string
-  url: string
+  name: string;
+  url: string;
 }
 export interface FooterData {
   about: {
-    title: string
-    summary: string
-  }
-  contact_links: Link[]
-  highlighted_projects: Link[]
-  rights?: string
+    title: string;
+    summary: string;
+  };
+  contact_links: Link[];
+  highlighted_projects: Link[];
+  rights?: string;
 }
 
 export interface HeaderData {
-  menu_links: Link[]
+  menu_links: Link[];
 }
 
 export interface HeroData {
-  subtitle: string
-  title: string
-  text: string
-  contact_links: Link[]
+  subtitle: string;
+  title: string;
+  text: string;
+  contact_links: Link[];
 }
 export interface Education {
-  studies: string
-  time_frame: string
-  institution: string
+  studies: string;
+  time_frame: string;
+  institution: string;
 }
 export interface Experience {
-  role: string
-  company: string
-  location: string
-  time_frame: string
-  responsibilities: string[]
+  role: string;
+  company: string;
+  location: string;
+  time_frame: string;
+  responsibilities: string[];
 }
 export interface Language {
-  name: string
-  level: string
+  name: string;
+  level: string;
 }
 export interface AboutInfo {
-  summary: string[]
-  resume: string
-  experience: Experience[]
-  education: Education[]
-  certifications: Education[]
-  languages: Language[]
-  achievements: string[]
+  summary: string[];
+  resume: string;
+  experience: Experience[];
+  education: Education[];
+  certifications: Education[];
+  languages: Language[];
+  achievements: string[];
+}
+
+export interface LogosMap {
+  [index: string]: string;
 }
