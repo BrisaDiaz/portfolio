@@ -22,11 +22,12 @@
   border-radius: var(--border-radius);
   border: 1px solid var(--border-color);
   background-color: var(--contrast-color);  
+  min-width: 98px;
+  min-height: 98px;
 }
-
 .project-logo__wrapper::before{
   content: "''";
-    position: absolute;
+  position: absolute;
   width: 100%;
   height: 100%;
   background: repeating-conic-gradient(from var(--a)
