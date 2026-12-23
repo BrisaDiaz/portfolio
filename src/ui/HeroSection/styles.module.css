@@ -63,7 +63,9 @@ initial-value: 0deg;
     --a: 360deg;
   }
 }
-
+.robot-svg {
+  height: 115px;
+}
 .introduction__subtitle::before {
   position: absolute;
   content: ' ';
@@ -113,13 +115,14 @@ initial-value: 0deg;
   .contact-links a {
     font-size: 1.25rem;
   }
+  .robot-svg {
+    height: 200px;
+  }
 }
 @media (min-width: 1024px) {
-  .hero-section {
-   min-height: calc(100vh - 90px);
-  }
+
   .introduction__title {
-    font-size: 5.5rem;
+    font-size: 5rem;
   }
   .introduction__subtitle {
     font-size: 0.3em;

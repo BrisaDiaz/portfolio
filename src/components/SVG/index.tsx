@@ -15,3 +15,4 @@ export { default as Ribbon } from './ribbon'
 export { default as Archive } from './archive'
 export { default as Rocket } from './rocket'
 export { default as Pulse } from './pulse'
+export { default as Robot } from './robot';
