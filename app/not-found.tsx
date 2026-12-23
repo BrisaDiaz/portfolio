@@ -15,7 +15,12 @@ export default function NotFound() {
           href='/'
           passHref={true}
         >
-          <ButtonLink className={styles['return-link']}>Return Home</ButtonLink>
+          <ButtonLink
+            color='primary'
+            className={styles['return-link']}
+          >
+            Return Home
+          </ButtonLink>
         </Link>
       </section>
     </main>

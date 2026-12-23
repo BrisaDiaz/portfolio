@@ -13,3 +13,9 @@
 .return-link {
   margin: 1em;
 }
+
+@media (min-width: 768px) {
+.page-title {
+  font-size: 10em;
+}
+}
