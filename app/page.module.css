@@ -8,19 +8,26 @@
 .projects__container {
   margin-top: 1rem;
 }
+
 .techs__grid {
-  display: grid;
-  gap: 1.5rem;
+  column-count: 1;
+  column-gap: 1.5rem;
 }
 
-@media (min-width: 425px) {
-  .techs__container {
-    grid-template-columns: 1fr 1fr;
-  }
+.techs__grid > * {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 1.5rem;
 }
+
 @media (min-width: 768px) {
   .techs__grid {
-    grid-template-columns: 1fr 1fr;
+    column-count: 2;
   }
- 
+}
+
+@media (min-width: 1200px) {
+  .techs__grid {
+    column-count: 3;
+  }
 }

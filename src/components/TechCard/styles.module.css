@@ -5,12 +5,14 @@
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
+  height: fit-content;
 }
 .card__title {
   text-transform: capitalize;
+  margin: 0;
 }
 .card__body {
-  margin: 0.5rem 0;
+  margin-top: .75rem;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
