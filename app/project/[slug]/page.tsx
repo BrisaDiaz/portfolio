@@ -114,12 +114,12 @@ const Project: NextPage<Props> = async (pageProps) => {
             </div>
           </div>
         </div>
+
         <div>
           <h3 className={`${styles['section__title']}`}>Summary</h3>
           <p>{project?.summary}</p>
         </div>
         <div className={styles['links']}>
-          <h3 className={`${styles['section__title']}`}>Links</h3>
           <ul className={styles['links__container']}>
             {project?.demo && (
               <li>
@@ -209,23 +209,27 @@ const Project: NextPage<Props> = async (pageProps) => {
         <div>
           <h3 className={`${styles['section__title']}`}>Screenshots </h3>
 
-          {project?.captions.map((img) => (
-            <div
-              className={`${styles['screenshots__wrapper']} ${img.width === 'full' ? styles['full-width'] : ''}`}
-              key={img?.src}
-            >
-              <Image
-                className={`${styles['screenshots']} ${img.width === 'full' ? styles['full-width'] : ''}`}
-                src={img?.src}
-                alt={img?.src}
-                width={900}
-                height={1200}
-                placeholder='blur'
-                loading='lazy'
-                blurDataURL={img?.placeholder || img?.src}
-              />
-            </div>
-          ))}
+          <div
+            className={`${styles['screenshots__container']} ${project?.captions[0]?.width === 'full' ? styles['full-width'] : ''}`}
+          >
+            {project?.captions.map((img) => (
+              <div
+                className={`${styles['screenshots__wrapper']} ${img.width === 'full' ? styles['full-width'] : ''}`}
+                key={img?.src}
+              >
+                <Image
+                  className={`${styles['screenshots']} ${img.width === 'full' ? styles['full-width'] : ''}`}
+                  src={img?.src}
+                  alt={img?.src}
+                  width={900}
+                  height={1200}
+                  placeholder='blur'
+                  loading='lazy'
+                  blurDataURL={img?.placeholder || img?.src}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>
