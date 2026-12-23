@@ -10,22 +10,6 @@
   z-index: 1;
   width: 100%;
 }
-.project__preview{
-  height: 200px;
-  margin-bottom: 1rem;
-  width: 100%;
-  border-radius: inherit;
-  border: inherit;
-  overflow: hidden;
-}
-.project__preview-image {
-width: 100% !important;
-height: auto !important;
-filter: grayscale(1);
-}
-.project:hover .project__preview-image{
-  filter: grayscale(0);
-}
 .project__header {
   display: flex;
   width: 100%;
@@ -44,6 +28,7 @@ filter: grayscale(1);
 }
 .project__title_container{
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   width: 100%;
@@ -60,6 +45,7 @@ filter: grayscale(1);
   color: var(--text-color);
   font-size: 0.85rem;
   margin: 1em;
+  margin-bottom: 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4; /* Change this integer to your desired line count */

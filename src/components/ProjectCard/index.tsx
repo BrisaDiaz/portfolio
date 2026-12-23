@@ -49,23 +49,6 @@ export default function Project(props: Props) {
       {...other}
       className={`${styles['project']} ${className ?? ''} slide-box ${isInView ? 'visible' : ''}`}
     >
-      {data.preview ? (
-        <div className={styles['project__preview']}>
-          <Image
-            className={styles['project__preview-image']}
-            src={data?.preview}
-            width={900}
-            height={1200}
-            loading='eager'
-            placeholder='blur'
-            blurDataURL={data?.preview}
-            quality={100}
-            alt={`${data?.title} preview`}
-          />
-        </div>
-      ) : (
-        <></>
-      )}
       <div className={styles['project__header']}>
         <div className={styles['project__logo']}>{data.logo}</div>
         <div className={styles['project__header_inner']}>
@@ -76,16 +59,6 @@ export default function Project(props: Props) {
             <span className={styles['project__date']}>{data.date}</span>
           </div>
         </div>
-        {/* {data.status ? (
-          <span
-            className={`tooltip tooltip--left ${styles['project__status']}`}
-            data-tooltip={data.status}
-          >
-            <Pulse />
-          </span>
-        ) : (
-          <></>
-        )} */}
       </div>
       <p className={styles['project__summary']}>{data.summary}</p>
     </article>

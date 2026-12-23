@@ -1,8 +1,10 @@
-import { forwardRef } from 'react'
-import styles from './styles.module.css'
-import { Project } from '@types'
-import ProjectCard from '@/components/ProjectCard'
-import NextLink from 'next/link'
+'use client';
+
+import { forwardRef, useRef, useEffect } from 'react';
+import styles from './styles.module.css';
+import { Project } from '@types';
+import ProjectCard from '@/components/ProjectCard';
+import NextLink from 'next/link';
 import {
   BookingApp,
   DeliveryApp,
@@ -22,9 +24,33 @@ import {
 interface ProjectsContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   projects: Project[];
 }
-const ProjectsContainer = forwardRef(
-  (props: ProjectsContainerProps, ref?: React.LegacyRef<HTMLDivElement>) => {
+const ROW_HEIGHT = 8; // mismo valor que grid-auto-rows en CSS
+
+const ProjectsContainer = forwardRef<HTMLDivElement, ProjectsContainerProps>(
+  (props, ref) => {
     const { projects = [], className = '', ...other } = props;
+    const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+
+    useEffect(() => {
+      const updateSpans = () => {
+        itemRefs.current.forEach((el) => {
+          if (!el) return;
+          const height = el.getBoundingClientRect().height;
+          const style = window.getComputedStyle(el);
+          const marginBottom = parseFloat(style.marginBottom) || 0;
+          const rowSpan = Math.ceil((height + marginBottom) / ROW_HEIGHT);
+          el.style.gridRowEnd = `span ${rowSpan}`;
+        });
+      };
+
+      const observer = new ResizeObserver(updateSpans);
+      itemRefs.current.forEach((el) => {
+        if (el) observer.observe(el);
+      });
+
+      updateSpans();
+      return () => observer.disconnect();
+    }, [projects]);
 
     return (
       <div
@@ -32,10 +58,13 @@ const ProjectsContainer = forwardRef(
         className={`${styles['projects__container']} ${className}`}
         ref={ref}
       >
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <NextLink
             href={`/project/${project.slug}?id=${project.id}`}
             key={project.id}
+            ref={(el) => {
+              itemRefs.current[index] = el;
+            }}
             className={`link-box ${styles['project__link']}`}
           >
             <ProjectCard
