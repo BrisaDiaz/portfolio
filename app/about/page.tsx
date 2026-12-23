@@ -26,11 +26,11 @@ const About = async () => {
           <a
             rel='noreferrer'
             href={about?.resume}
+            aria-label='download cv'
           >
             <ButtonLink
               data-tooltip='Download CV'
               target='_blank'
-              aria-label='download cv'
               className={`tooltip tooltip--left ${styles['download-button']}`}
               download
               isIconButton={true}

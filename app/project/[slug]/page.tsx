@@ -51,7 +51,6 @@ export async function generateMetadata(
     });
   }
 
-  console.log(BASE_META?.siteUrl);
   return {
     title,
     description,
@@ -212,7 +211,7 @@ const Project: NextPage<Props> = async (pageProps) => {
           <div
             className={`${styles['screenshots__container']} ${project?.captions[0]?.width === 'full' ? styles['full-width'] : ''}`}
           >
-            {project?.captions.map((img) => (
+            {project?.captions.map((img, i) => (
               <div
                 className={`${styles['screenshots__wrapper']} ${img.width === 'full' ? styles['full-width'] : ''}`}
                 key={img?.src}
@@ -220,7 +219,11 @@ const Project: NextPage<Props> = async (pageProps) => {
                 <Image
                   className={`${styles['screenshots']} ${img.width === 'full' ? styles['full-width'] : ''}`}
                   src={img?.src}
-                  alt={img?.src}
+                  alt={img?.src
+                    .split('/')
+                    .at(-1)
+                    ?.replace('.png', '')
+                    .replace('.gif', '') || 'screenshot-' + i+1}
                   width={900}
                   height={1200}
                   placeholder='blur'

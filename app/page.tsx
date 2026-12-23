@@ -37,11 +37,11 @@ async function Home() {
         <NextLink
           href='/projects'
           passHref={true}
+          aria-label='advance projects search'
         >
           <ButtonLink
             className='tooltip tooltip--right'
             data-tooltip='Advance search'
-            aria-label='advance projects search'
             color='primary'
             isIconButton={true}
           >

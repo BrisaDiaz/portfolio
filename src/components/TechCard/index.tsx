@@ -57,7 +57,7 @@ export default function TechCard(props: Props) {
                   width={12}
                   height={12}
                   style={{ marginRight: '0.4rem' }}
-                  alt={tech.logo_key}
+                  alt={`${tech.logo_key}-logo`}
                   src={tech.logo_url}
                 />
               ) : (
