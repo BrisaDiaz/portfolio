@@ -1,9 +1,9 @@
 .page__section-title {
-  margin: 0 auto;
   display: flex;
   justify-content: center;
-  margin-bottom: 2rem;
   font-size: 2rem;
+  gap: 1rem;
+  align-items: center;
 }
 .projects__container {
   margin-top: 1rem;
@@ -19,10 +19,27 @@
   page-break-inside: avoid;
   margin-bottom: 1.5rem;
 }
+.svg_robot{
+  height: 120px;  
+  width: fit-content;
+}
+
+.page__section-title--container{
+  display: flex;
+  width: 100%;
+  margin-bottom: 2rem;
+  flex-direction: column;
+  align-items: center;
+}
 
 @media (min-width: 768px) {
   .techs__grid {
     column-count: 2;
+  }
+  .page__section-title--container{
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 }
 
@@ -30,4 +47,6 @@
   .techs__grid {
     column-count: 3;
   }
+  
 }
+

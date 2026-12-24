@@ -1,7 +1,7 @@
 import styles from './page.module.css';
 import ProjectsContainer from '@/ui/ProjectsContainer';
 import HeroSection from '@/ui/HeroSection';
-import { Options } from '@/components/SVG';
+import { Options, StackRobot, ProjectsRobot } from '@/components/SVG';
 import { ButtonLink } from '@/components/Button';
 import TechCard from '@/components/TechCard';
 import NextLink from 'next/link';
@@ -15,7 +15,7 @@ async function Home() {
   const hero = await getHeroData();
   const technologies = await getTechStack();
   return (
-    <main>
+    <main id='contact'>
       {technologies && (
         <script
           type='application/ld+json'
@@ -31,23 +31,27 @@ async function Home() {
       <HeroSection data={hero} />
 
       <section id='projects'>
-        <div className={styles['page__section-title']}>
-          <h2>Projects</h2>
+        <div className={styles['page__section-title--container']}>
+          <div className={styles['page__section-title']}>
+            <NextLink
+              href='/projects'
+              passHref={true}
+              aria-label='advance projects search'
+            >
+              <ButtonLink
+                className='tooltip tooltip--right'
+                data-tooltip='Advance search'
+                color='primary'
+                isIconButton={true}
+              >
+                <Options />
+              </ButtonLink>
+            </NextLink>
+            <h2>Projects</h2>
+          </div>
+          <ProjectsRobot className={styles['svg_robot']} />
         </div>
-        <NextLink
-          href='/projects'
-          passHref={true}
-          aria-label='advance projects search'
-        >
-          <ButtonLink
-            className='tooltip tooltip--right'
-            data-tooltip='Advance search'
-            color='primary'
-            isIconButton={true}
-          >
-            <Options />
-          </ButtonLink>
-        </NextLink>
+
         <ProjectsContainer
           projects={projects}
           className={styles['projects__container']}
@@ -55,8 +59,11 @@ async function Home() {
       </section>
 
       <section id='technologies'>
-        <div className={styles['page__section-title']}>
-          <h2>Tech Stack</h2>
+        <div className={styles['page__section-title--container']}>
+          <div className={styles['page__section-title']}>
+            <h2>Tech Stack</h2>
+          </div>
+          <StackRobot className={styles['svg_robot']} />
         </div>
         <div className={styles['techs__grid']}>
           {technologies?.map((cat) => (

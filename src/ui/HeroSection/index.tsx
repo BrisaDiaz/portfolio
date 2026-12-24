@@ -32,7 +32,6 @@ export default function HeroSection({ data }: { data?: HeroData | null }) {
     <section
       ref={elementRef}
       className={`${styles['hero-section']} slide-box ${isInView ? 'visible' : ''}`}
-      id='contact'
     >
       <article className={styles['introduction']}>
         <Robot className={styles['robot-svg']} />

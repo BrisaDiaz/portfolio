@@ -16,3 +16,6 @@ export { default as Archive } from './archive'
 export { default as Rocket } from './rocket'
 export { default as Pulse } from './pulse'
 export { default as Robot } from './robot';
+export { default as StackRobot } from './stackRobot';
+export { default as ProjectsRobot } from './projectsRobot';
+
